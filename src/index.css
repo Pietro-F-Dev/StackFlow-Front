@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand */
+  --color-brand: hsl(160 84% 39%);
+  --color-brand-foreground: hsl(0 0% 100%);
+  --color-brand-50: hsl(151 81% 96%);
+  --color-brand-100: hsl(149 80% 90%);
+  --color-brand-500: hsl(160 84% 39%);
+  --color-brand-600: hsl(161 94% 30%);
+  --color-brand-700: hsl(163 94% 24%);
+
+  --color-accent-brand: hsl(262 83% 58%);
+  --color-accent-brand-foreground: hsl(0 0% 100%);
+
+  /* Semantic — light theme defaults; .dark overrides below */
+  --color-background: hsl(210 40% 99%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(160 84% 39%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 20% 22%);
+  --color-accent: hsl(220 14% 94%);
+  --color-accent-foreground: hsl(222 47% 11%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(160 84% 39%);
+
+  --color-success: hsl(160 84% 39%);
+  --color-warning: hsl(38 92% 50%);
+  --color-info: hsl(217 91% 60%);
+
+  --radius: 0.625rem;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.dark {
+  --color-background: hsl(222 47% 6%);
+  --color-foreground: hsl(210 40% 98%);
+  --color-card: hsl(222 40% 9%);
+  --color-card-foreground: hsl(210 40% 98%);
+  --color-popover: hsl(222 40% 9%);
+  --color-popover-foreground: hsl(210 40% 98%);
+  --color-primary: hsl(160 84% 50%);
+  --color-primary-foreground: hsl(222 47% 6%);
+  --color-secondary: hsl(217 33% 14%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+  --color-muted: hsl(217 33% 14%);
+  --color-muted-foreground: hsl(215 25% 82%);
+  --color-accent: hsl(217 33% 17%);
+  --color-accent-foreground: hsl(210 40% 98%);
+  --color-destructive: hsl(0 70% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(217 33% 15%);
+  --color-input: hsl(217 33% 18%);
+  --color-ring: hsl(160 84% 50%);
+
+  /* Brand palette tuned for dark backgrounds (lifted lightness) */
+  --color-brand: hsl(160 84% 50%);
+  --color-brand-foreground: hsl(222 47% 6%);
+  --color-brand-50: hsl(160 35% 18%);
+  --color-brand-100: hsl(160 45% 25%);
+  --color-brand-500: hsl(160 84% 50%);
+  --color-brand-600: hsl(160 84% 55%);
+  --color-brand-700: hsl(160 75% 62%);
+
+  --color-accent-brand: hsl(262 90% 70%);
+
+  --color-warning: hsl(38 92% 65%);
+  --color-info: hsl(217 91% 70%);
+  --color-success: hsl(160 84% 50%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" 32;
+  }
+  code, .font-mono, [data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-muted);
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-foreground) 6%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+/* Subtle gradient mesh background for app shell */
+.bg-mesh {
+  background:
+    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--color-brand) 8%, transparent) 0, transparent 35%),
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--color-accent-brand) 7%, transparent) 0, transparent 40%),
+    var(--color-background);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-foreground) 22%, transparent);
+}
+
+/* View Transitions (radial theme swap) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+  animation: radial-reveal 0.55s ease-out;
+}
+@keyframes radial-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-origin-x) var(--vt-origin-y));
+  }
+  to {
+    clip-path: circle(var(--vt-radius) at var(--vt-origin-x) var(--vt-origin-y));
+  }
+}
+
+/* Print styles for receipt */
+@media print {
+  @page { margin: 1cm; }
+  body * { visibility: hidden; }
+  .printable, .printable * { visibility: visible; }
+  .printable { position: absolute; left: 0; top: 0; width: 100%; }
+}
